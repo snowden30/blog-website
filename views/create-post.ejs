@@ -1,0 +1,33 @@
+<!-- pasted from login page -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <%-include('includes/head') %>
+  <body>
+    <!-- filled basic header footer body  -->
+    <%-include('includes/header') %>
+    <main>
+      <!-- now we create a login page  -->
+      <form action="/create-post" method="POST">
+        <!-- displaying errors encountered -->
+        <% errors.forEach(error=>{ %>
+        <!-- for js mode we use this %-->
+        <p class="notice"><%=error%></p>
+        <% })%>
+
+        <fieldset>
+          <legend>Create a New Post</legend>
+          <label for="title"><small>Title</small></label>
+          <input type="text" id="title" name="title" autocomplete="off" />
+
+          <label for="body"><small>Content</small></label>
+          <textarea name="body" id="body"></textarea>
+          
+          <br />
+          <button>Save </button>
+        </fieldset>
+      </form>
+    </main>
+    <%-include('includes/footer') %>
+  </body>
+</html>

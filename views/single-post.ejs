@@ -1,0 +1,33 @@
+<!-- copied from login.ejs -->
+ <!-- pasted everything from homepage ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <%-include('includes/head') %>
+  <body>
+    <!-- filled basic header footer body  -->
+    <%-include('includes/header') %>
+    <main>
+     <h1><%= post.title %></h1> <!-- it’s only inside .ejs templates to inject dynamic values into the rendered HTML.-->
+
+      <article>
+        <small
+          >posted by <%= post.username %> on <%= new Date(post.createdDate).getMonth() + 1 %>/<%= new Date(post.createdDate).getDate() %>/<%= new
+          Date(post.createdDate).getFullYear() %></small
+        >
+
+        <div><%- filterUserHTML(post.body) %></div><!--tihs is the fucntion we created in middleware.-->
+      </article>
+
+      <% if (isAuthor) { %><!--these are the two edit and delete post buttons if you are the author-->
+      <a href="/edit-post/<%= post.id %>" class="button">Edit Post</a>
+
+      <form style="display: inline" action="/delete-post/<%= post.id %>" method="POST">
+        <button>Delete Post</button>
+      </form>
+      <% } %>
+
+    </main>
+    <%-include('includes/footer') %>
+  </body>
+</html>
